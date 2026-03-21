@@ -1,0 +1,219 @@
+1) What is Power BI and how does it differ from Excel?
+
+Power BI is a business analytics service by Microsoft for interactive visualizations and business intelligence.
+
+Differences from Excel:
+
+Purpose: Excel is a spreadsheet tool for calculations, analysis, and reporting; Power BI is built for data modeling, interactive dashboards, and sharing insights across an organization.
+Data capacity: Power BI handles much larger datasets (up to gigabytes) with compression and in‑memory analytics.
+Visualization: Power BI provides rich, interactive visuals and dashboards; Excel charts are static.
+Collaboration: Power BI Service enables sharing, collaboration, and automated refresh; Excel requires manual sharing of files.
+Data transformation: Both use Power Query, but Power BI has advanced modeling with DAX and relationships.
+
+
+2) Explain the concept of data modeling in Power BI.
+
+Data modeling is the process of defining tables, relationships, and calculations to create a logical structure for analysis.
+Key elements:
+Tables (fact and dimension)
+Relationships (one‑to‑many, many‑to‑one, etc.)
+Hierarchies
+Calculated columns and measures
+A well‑designed model reduces redundancy, improves performance, and ensures correct aggregations (e.g., star schema).
+
+
+3) What are the different types of connections available in Power BI?
+
+Import: Data is loaded into Power BI’s in‑memory engine (VertiPaq) – fastest performance.
+DirectQuery: Queries are sent to the source database each time a visual is interacted with – no import; suitable for large data or real‑time needs.
+Live Connection: Connects directly to a pre‑built model (e.g., Azure Analysis Services, Power BI dataset) without importing data.
+Composite Model: Combines Import and DirectQuery within the same model.
+
+
+4) How do you handle data transformation in Power BI?
+
+Using Power Query Editor (built into Power BI Desktop):
+Connect to data sources (Excel, SQL, web, etc.).
+Apply transformations: filtering, removing columns, merging, appending, pivoting, changing data types, adding custom columns (M language).
+Transformations are recorded as steps and executed during refresh.
+Best practice: perform as much transformation upstream as possible to optimize performance.
+
+
+5) What is DAX (Data Analysis Expressions) and why is it important in Power BI?
+
+DAX is a formula language used in Power BI, Analysis Services, and Power Pivot.
+It enables advanced calculations on data models: measures, calculated columns, calculated tables, and row‑level security.
+Functions include time intelligence, aggregations, filtering, and context transitions (e.g., CALCULATE, SUMX, TOTALYTD).
+Important because it provides dynamic, context‑aware calculations that react to slicers, filters, and report interactions.
+
+6) Can you explain the difference between calculated columns and measures in Power BI?
+
+Calculated Columns:
+
+Created using DAX, stored in the model (evaluated during refresh).
+Consume memory and increase file size.
+Row‑by‑row evaluation (e.g., concatenate first and last name).
+Use in slicers, rows/columns of visuals, and relationships.
+
+Measures:
+Created using DAX, evaluated on‑the‑fly based on report context.
+Do not consume storage space.
+Aggregate or evaluate over a filter context (e.g., total sales).
+Used in values area of visuals.
+
+
+7) How do you handle relationships between tables in Power BI?
+In Model view, drag and drop fields between tables to create relationships
+Define cardinality (one‑to‑many, many‑to‑one, one‑to‑one, many‑to‑many).
+Set cross‑filter direction (single or both) and active/inactive relationships.
+Use USERELATIONSHIP in DAX to leverage inactive relationships.
+Ensure proper key columns (unique, no blanks) for optimal performance.
+
+
+8) What is the purpose of a Power BI Gateway?
+
+A gateway (on‑premises data gateway) acts as a bridge between Power BI Service and on‑premises data sources (e.g., SQL Server, local files).
+Enables scheduled refresh of datasets that use on‑premises data.
+Supports live connections and DirectQuery.
+Can be personal mode (single user) or standard mode (multiple users, centralized management).
+
+
+9) How can you schedule data refresh in Power BI Service?
+Publish a report/dataset to a workspace.
+In the workspace, go to Settings (gear icon) -> Settings for the dataset.
+Expand Scheduled refresh.
+Toggle “Keep your data up to date” to On.
+Set frequency (daily, weekly, etc.), time zone, and specify data source credentials (if gateway required).
+(Optional) Configure incremental refresh to reduce load.
+
+
+10) Explain the concept of row‑level security (RLS) in Power BI.
+
+RLS restricts data access at the row level based on the user’s identity.
+Implemented in Power BI Desktop using Manage roles and DAX filters (e.g., [Country] = USERNAME()).
+After publishing, assign members (users or groups) to roles in Power BI Service.
+Users see only the rows they are permitted to view.
+Supported in Import, DirectQuery, and Live Connection (but not for Analysis Services live connections if roles are defined there).
+
+
+11) What is Power BI Desktop and how does it differ from Power BI Service?
+Power BI Desktop:
+
+Windows application for building reports and data models.
+Includes Power Query, data modeling, DAX, and report authoring.
+Reports are saved as .pbix files and published to Service.
+Power BI Service:
+Cloud service (SaaS) for viewing, sharing, and collaborating on reports and dashboards.
+Supports dashboards, workspaces, apps, scheduled refresh, row‑level security, and embedded analytics.
+Reports can be viewed, shared, and interacted with in a browser or mobile app.
+
+12) Explain the concept of DirectQuery in Power BI.
+
+DirectQuery is a connection mode where Power BI does not import data; instead, queries are sent to the underlying data source (e.g., SQL Server) every time a visual is rendered or a user interacts.
+Pros: No data size limits, real‑time access, no refresh needed.
+Cons: Slower performance, limited DAX functions, no composite models with Import (unless using composite).
+Suitable for large datasets or data that changes frequently.
+13) What are Power BI templates and how are they useful?
+
+A Power BI template (.pbit file) is a reusable framework containing a data model, queries, reports, and relationships, but no data.
+Useful for standardizing reporting across an organization.
+Users open the template, provide data source credentials, and generate a new .pbix file with fresh data.
+Simplifies distribution of pre‑built reports without exposing source data.
+
+
+14) How do you handle incremental data refresh in Power BI?
+
+Incremental refresh loads only new or changed data instead of refreshing the entire dataset.
+Configured in Power BI Desktop using Incremental refresh policy on tables (requires dates).
+Steps:
+Define parameters (RangeStart, RangeEnd) for date partitioning.
+Apply filter to table using these parameters.
+In advanced settings, set storage mode to Import and define incremental refresh policy (e.g., refresh last 5 days, keep last 3 years).
+After publishing, the service will refresh only new data, reducing load time and resource usage.
+
+
+15) What is the role of Power Query in Power BI?
+
+Power Query is the data connection and transformation engine in Power BI (also used in Excel).
+It uses the M language to connect to various data sources, clean, shape, and merge data.
+All transformations are applied during refresh.
+It produces a structured output that feeds into the data model.
+Key tasks: remove rows, split columns, merge queries, add custom columns, promote headers, etc.
+
+16) Explain the difference between calculated columns and calculated tables in Power BI.
+Calculated Columns:
+Created using DAX, added as a new column to an existing table.
+Evaluated row by row during refresh.
+Example: Full Name = [FirstName] & " " & [LastName].
+Consumes storage; useful for row‑level logic.
+Calculated Tables:
+Created using DAX, generates an entirely new table in the model.
+Evaluated once during refresh.
+Example: TopCustomers = TOPN(10, Customers, [Sales]).
+Useful for creating summary tables, date tables, or reference tables.
+
+
+17) How do you create custom visuals in Power BI?
+
+Using Power BI Desktop:
+Go to the Visualizations pane, click “…” (Get more visuals).
+Choose from AppSource (Microsoft certified custom visuals).
+Developing own visuals:
+Use Power BI visuals SDK (TypeScript/JavaScript) to create custom visuals.
+Package the visual and import it via “Import a visual from a file” (.pbiviz).
+Custom visuals are shared within an organization or published to AppSource.
+
+
+18) What are the best practices for optimizing performance in Power BI?
+
+Data model: Use star schema; minimize columns; avoid many‑to‑many relationships; set appropriate data types.
+Reduce data: Remove unnecessary rows/columns; use incremental refresh; aggregate data at source.
+DAX: Avoid using FILTER inside CALCULATE when possible; prefer SUMX over SUM for row‑by‑row operations; use measures instead of calculated columns where possible.
+Visuals: Limit visuals per page; avoid overusing custom visuals; use Performance Analyzer to identify slow queries.
+Query folding: Ensure Power Query transformations are folded back to the source.
+
+
+19) How can you integrate Power BI with other Microsoft products like Azure and Office 365?
+
+Azure:
+Use Azure Data Lake Storage, Azure SQL Database, Azure Synapse as data sources.
+Embed Power BI in custom apps with Power BI Embedded (Azure service).
+Use Azure Analysis Services as a live connection model.
+Automate with Azure Data Factory.
+Office 365:
+Embed reports in Microsoft Teams (Teams app for Power BI).
+Pin reports to SharePoint Online pages.
+export data to Excel with “Analyze in Excel” or live connections.
+Use Power BI in Power Apps and Power Automate for automated workflows.
+
+
+20) Explain the concept of aggregations in Power BI.
+
+Aggregations (or aggregated tables) are pre‑summarized data that improve performance for large datasets in DirectQuery or Composite models.
+
+you create a separate table with aggregated values (e.g., total sales by date, product).
+Set the Storage mode of the aggregated table to Import while the detail table stays in DirectQuery.
+Power BI automatically redirects queries to the aggregated table when possible, greatly reducing load on the source.
+Managed in Power BI Desktop using Manage aggregations.
+
+
+21) How do you handle error handling and data quality in Power BI?
+In Power Query (M):
+Use try ... otherwise to handle errors in custom steps.
+Use Remove Errors or Replace Errors transformations.
+Validate data types and set Column Quality indicators.
+In the data model:
+Use DAX functions like ISERROR, IFERROR, DIVIDE (handles division by zero).
+Set default summarization and data category for proper interpretation.
+Data profiling:
+Use Power Query’s Column Distribution, Column Profile, and Column Quality to identify nulls, duplicates, and outliers.
+
+
+22) What is the purpose of Power BI Embedded and when would you use it?
+
+Power BI Embedded is an Azure service that allows developers to embed Power BI reports, dashboards, and tiles into custom applications (e.g., websites, internal portals).
+It provides per‑session licensing (pay as you go) instead of per‑user licenses.
+Use when:
+Building an application for external customers (ISV scenarios).
+Need to integrate analytics into an existing app without requiring users to have a Power BI license.
+Require programmatic control over embedding, filters, and security.
